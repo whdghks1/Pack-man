@@ -182,7 +182,7 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMen
         }
         if !registered {
             let alert = NSAlert()
-            alert.messageText = "⌥ + 4 단축키 등록 실패"
+            alert.messageText = "⌥ + P 단축키 등록 실패"
             alert.informativeText = "다른 앱과 단축키가 충돌할 수 있습니다. 메뉴 막대에서 창을 표시하거나 숨길 수 있습니다."
             alert.runModal()
         }
@@ -193,7 +193,7 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMen
         statusItem.button?.title = "PM"
         let menu = NSMenu()
         menu.delegate = self
-        visibilityItem = NSMenuItem(title: "창 표시/숨기기 (⌥4)", action: #selector(toggleWindow), keyEquivalent: "")
+        visibilityItem = NSMenuItem(title: "창 표시/숨기기 (⌥P)", action: #selector(toggleWindow), keyEquivalent: "")
         visibilityItem.target = self
         menu.addItem(visibilityItem)
         floatingItem = NSMenuItem(title: "항상 위에 표시", action: #selector(toggleFloating), keyEquivalent: "")
@@ -236,8 +236,8 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMen
             return noErr
         }, 1, &type, Unmanaged.passUnretained(self).toOpaque(), &eventHandler)
         guard installed == noErr else { return false }
-        let id = EventHotKeyID(signature: OSType(0x50414334), id: 1)
-        let result = RegisterEventHotKey(UInt32(kVK_ANSI_4), UInt32(optionKey), id,
+        let id = EventHotKeyID(signature: OSType(0x50414350), id: 1)
+        let result = RegisterEventHotKey(UInt32(kVK_ANSI_P), UInt32(optionKey), id,
                                         GetApplicationEventTarget(), 0, &hotKey)
         if result != noErr {
             if let handler = eventHandler { RemoveEventHandler(handler) }
@@ -286,14 +286,14 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMen
         NSApp.unhide(nil)
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
-        visibilityItem?.title = "창 숨기기 (⌥4)"
+        visibilityItem?.title = "창 숨기기 (⌥P)"
     }
 
     private func hideWindow() {
         pause()
         window.orderOut(nil)
         if NSApp.isActive { NSApp.hide(nil) }
-        visibilityItem?.title = "창 표시 (⌥4)"
+        visibilityItem?.title = "창 표시 (⌥P)"
     }
 
     @objc func toggleWindow() {
